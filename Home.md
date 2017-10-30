@@ -22,7 +22,6 @@ Most of the time, the source system which holds the product data, cannot export 
 
 ## Use Cases
 
-Use cases
 Product
 - mass create
 - update inventory
