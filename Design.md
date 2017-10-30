@@ -14,6 +14,8 @@ Support of the queue is necessary, for scalability, because allows to process re
 - an implementation might do performance optimization of the Bulk API persistence but moreover, it should be backward compatible with current customizations around persistence operations.
 - It should be possible to execute multiple Bulk API requests in parallel
 
+### Design
+
 Interfaces will consist of the List of entities persist with some metadata information. Metadata can contain things like the id of the global operation or id of an individual batch of entities.
 
 ```
