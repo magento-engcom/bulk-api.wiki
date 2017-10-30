@@ -1,15 +1,15 @@
-# Introduction of Bulk API
+### Introduction of Bulk API
 
 TBD
 
-# Detecting Products that do not need to be changed
+### Detecting Products that do not need to be changed
 
 TBD
 
-# Queue for Parallelization
+### Queue for Parallelization
 
 TBD
 
-# Connection to Import/Export
+### Connection to Import/Export
 
 TBD
