@@ -8,7 +8,7 @@ There were multiple proposals to introduce Queue for the Product import, both fr
 
 Support of the queue is necessary, for scalability, because allows to process requests asynchronously and allows to regulate a number of the workers which processing the product. However, having Magento support for the Message Queue working on top of the service contracts, the support of the queue is a secondary task relating to the Bulk API endpoint.
 
-Bulk API should solve following problems:
+### Bulk API should solve following problems:
 - have an API which accepts multiple products to be persisted a time
 - internal implementation of the Bulk API should guarantee that the products which are coming into Bulk API are persisted without deadlocks.
 - an implementation might do performance optimization of the Bulk API persistence but moreover, it should be backward compatible with current customizations around persistence operations.
