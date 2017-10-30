@@ -1,12 +1,5 @@
 # Technical Vision
 
-## 1. Introduce Bulk API which will allow persisting multiple products at the same time.
-### 1.a Support detection of products that haven't changed
-### 1.b Support partial update
-
-## 2. Batch split all set of products into batches and send the batches to the queue. Process Batches in parallel.
-## 3. Have Import as a wrapper around Bulk API
-
 ## 1. Introduce Separate Bulk API Endpoints
 
 There were multiple proposals to introduce Queue for the Product import, both from Balance Internet and ComWrap. The purpose of the queue might be completely opposite:
