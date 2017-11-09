@@ -121,3 +121,11 @@ The results of these may affect the eventual status of the bulk / bulk item oper
 - `bulk_update_products_after`
 
 The results of these are outside of the concern for the bulk API client, so the operation status can be reported to the bulk API client prior to their execution. 
+
+## 7. Persistence Layer
+
+The bulk API should use service contracts and thereby maintain support for existing customisations (events, plugins etc) made to entity resource models wherever possible. 
+
+Currently, deadlocks created during simultaneous insert (and to a lesser degree, update) operations occur as a result of many concurrent database connections each saving a different (single) product per HTTP request. 
+
+Persisting multiple entities via a single database transaction (and therefore connection) in the form of a Bulk API persistence worker may provide sufficient throughput while maintaining compatibility with existing customisations made to resource models when compared to a separate performance-oriented implementation of the persistence layer. This would not necessarily prevent multiple workers from pre-processing or preparing data / deltas for eventual insert via a single worker where data preparation proves to be an intensive operation.
