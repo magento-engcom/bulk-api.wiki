@@ -105,4 +105,19 @@ Should new bulk events be required to achieve required performance, those consid
 
 * Reduce the overall processing time of the bulk API worker(s)
 * Allow an accurate operation status to be reported at the time that the bulk API worker has completed processing a message (when compared to non-blocking event execution)
-* Reduce the amount of time that the worker thread needs to sustain a database transaction (where events dispatch during existing `save` implementations), thereby reducing the opportunity for database deadlocks  
+* Reduce the amount of time that the worker thread needs to sustain a database transaction (where events dispatch during existing `save` implementations), thereby reducing the opportunity for database deadlocks
+
+Additionally, should new bulk API events be added these should include (and be documented towards a preference for) events which do not block the processing and persistence of the initial request to reduce the amount of time that a database transaction must be maintained. 
+
+**Examples of "blocking" events:**
+
+- `bulk_update_products_before`
+- `bulk_update_products_prepare_before`
+
+The results of these may affect the eventual status of the bulk / bulk item operation which is reported by the API. 
+
+**Examples of "non-blocking" events:**
+
+- `bulk_update_products_after`
+
+The results of these are outside of the concern for the bulk API client, so the operation status can be reported to the bulk API client prior to their execution. 
