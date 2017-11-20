@@ -1,6 +1,6 @@
 Every Magento service contract which is currently exposed as a Web API can be invoked with the asynchronous call via the Message Queue. This is part of Message Queue framework to support service contracts seamlessly, which allows to make invocations in background, separate time from invocation to processing, control the order of execution.
 
-## Catalog APIs exposed via MessageQueue
+## Catalog APIs exposed via Message Queue
 
 One option to approach bulk API with the minimal effort is to expose Catalog APIs over the message queue. Every product entity which need to be persisted there should be sent as a separate message. It should be encoded in the same way as it is currently encoded for the Web API request. Message queue framework will decode the message and send it to consumer, which in this case will be Catalog Product service contract
 
