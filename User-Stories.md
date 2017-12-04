@@ -1,4 +1,4 @@
-[[https://github.com/magento-engcom/bulk-api/blob/master/AsyncWebAPI.jpg|width=600]]
+[[https://github.com/magento-engcom/bulk-api/blob/master/AsyncWebAPI.jpg|width=900]]
 
 ### Roadmap
 | Story  | Issue | Estimate | Interest|
