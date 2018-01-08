@@ -1,3 +1,5 @@
+
+
 As a Magento Developer, I would like to make WebAPI calls asynchronously so that my integrations don't have to wait for my requests to get processed to complete when it's not necessary. 
 
 In the product update context, this means that I can invoke single or bulk product APIs and get an immediate response that my request was accepted, and I'm offered a separate [status reporting API](https://github.com/magento-engcom/bulk-api/issues/3) to check on the progress of my requests by ID. 
@@ -19,14 +21,24 @@ DELETE /async/V1/products
 
 It will allow to accept both one entity and an array of entities.
 
-Configuration:
+#### Configuration
+
+Configuration of the Async Web API will define the relation between endpoint `url="/async/V1/products" method="POST"` and Message Queue topic `topic="products.created"`
+The endpoint will accept messages in the format defined by following rules:
+1. take the schema of the message configured for the topic
+2. accept array of messages identified by this schema
+Separate configuration file `async-webapi.xml` will be used to define this mapping. 
+ 
+It should be possible both to put array of the messages to the queue as a single message and to have separate message per every element of the array.
+The is an example of configuration which assign a topic for every element of the input array:
 ```XML
 <route url="/async/V1/products" method="POST">
     <item topic="products.created" />
 </route>
+```
 
-OR
-
+The configuration which will map one topic for the whiole array of messages defined in the following way:
+```XML
 <route url="/async/V1/products" method="POST">
     <input topic="products.created" />
 </route>
@@ -41,55 +53,41 @@ Endpoint will be mapped to the topic configured in configuration.xml:
 ```
 
 
-All operations are executed in the context of store
+#### Response
 
-It will return
+The response of the service is constructed in the following way:
 ```
 HTTP/1.1 202 Accepted
 Location: /bulk/status/12345
 
-[
+"operation": "PUT /async/V1/products"
+"id": "12314",
+"entities": [
    {
-      "id": "1213",
+      "id": "12134",
       "status": "accepted"
    },
    {
-     "id": "1213",
+     "id": "12135",
      "status": "in_progress"
   },
   {
-    "id": "1213",
+    "id": "12136",
     "status": "processed"
   }    
 ]
-
 ```
 
 
-Questions:
+All operations are executed in the context of the particular store.
+
+#### Questions
 - Should async bulk request be POST only, or PUT and DELETE also needed?
 - Should we support different operations as a part of one API request?
-- Can we have one endpoint for all requests
+- Can we have one endpoint for all requests?
 - Should the request support Swagger schema?
-- Should we support more than one entity to be written
-- Can we use AMQP instead
-
-
-The url prefix of the REST request will indicate that the request need to be processed asynchronously
-There will be separate async endpoints for every type of the REST requests
-
-- V1/async/customers POST
-
-### Async Requirement
-- Service Contracts
-```
-interface Products {
- 
-    public save()
-
-}
-```
-
+- Should more than one entity come in the request?
+- Can we use AMQP instead?
 
 ### Response
 
@@ -105,6 +103,7 @@ interface AsyncStatus {
 ```
 
 ### Swagger Schema
+
 Swagger schema generator should be updated in order to reflect the asynchronous response of the async endpoint
 
 ### Status of asynchronous request
@@ -116,6 +115,9 @@ GET /bulk/status/12345
 
 Response
 ```
+"operation": "PUT /async/V1/products"
+"id": "12314",
+"entities":
 [
    {
       "id": "1213",
@@ -137,7 +139,13 @@ re-use Asynchronous Operations interfaces
 
 `\Magento\AsynchronousOperations\Model\BulkManagement::scheduleBulk`
 
-Writes bulk data to the database and to the queue
+Writes bulk data to the database and to the queue. Generates the UI to track the status of the Bulk operation.
+Interfaces should be improved if certain use cases are not possible to implement.
+
+#### Questions
+- how to update the status of the bulk operation
+- how to track individual items of the bulk operation
+- how to leverage Redis instead of the database for the bulk operations
 
 
 ### AMQP feature parity
@@ -145,15 +153,17 @@ Writes bulk data to the database and to the queue
 Same functionality should be available by writing the messages to the RabbitMQ via AMQP protocol.
 
 Multiple messages can be sent to the queue, processor can be bootstraped to process them.
-What features are missing in comparisoon to Bulk Wev API/
+What features are missing in comparisoon to Bulk Wev API?
 
 
 ### References
 
 http://restcookbook.com/Resources/asynchroneous-operations/
 
-Acceptance Criteria
+### Acceptance Criteria
 - User can call product bulk update web API asynchronously
-- Code Generation for Async responses should be possible via types schema
+- Code Generation for Async responses should be possible via typed Swagger schema
+- Bulk API should be performant under load, better mechanism for the Bulk API tracking might be introouced
+
 
  
