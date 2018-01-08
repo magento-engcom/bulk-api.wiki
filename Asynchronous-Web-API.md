@@ -1,25 +1,25 @@
 
 
-As a Magento Developer, I would like to make WebAPI calls asynchronously so that my integrations don't have to wait for my requests to get processed to complete when it's not necessary. 
+Asynchronous WebAPI will allow to execute WebAPI calls asynchronously. Integrations don't have to wait for requests to get processed to complete when it's not necessary. 
 
-In the product update context, this means that I can invoke single or bulk product APIs and get an immediate response that my request was accepted, and I'm offered a separate [status reporting API](https://github.com/magento-engcom/bulk-api/issues/3) to check on the progress of my requests by ID. 
+In the product update context, this means that single or bulk product APIs can be invoked and get an immediate response that the request was accepted. Separate [status reporting API](https://github.com/magento-engcom/bulk-api/issues/3) is offered to check on the progress of requests by ID. 
 Before Message Queue interfaces are moved to CE, this functionality will only be available in Commerce and not Open Source. 
 
 
 ### Asynchronous Endpoints
 
-The role of asynchronous endpoint is to intercept the message to the Web API and write it to the message queue together with identifying information, such as UUID of operation.
+The role of asynchronous endpoint is to intercept the message to the Web API and write it to the Message Queue together with identifying information, such as UUID of the operation.
 
-Asynchronous endpoints will be one per operation.
+Asynchronous endpoints will be one per operation. Prefix `async` indicate that the endpoint is related to Async Web API.
 
-Example:
+#### Example:
 ```
 POST /async/V1/poducts
 PUT /async/V1/poducts
 DELETE /async/V1/products
 ```
 
-It will allow to accept both one entity and an array of entities.
+It will allow to accept an array of entities. If one entity need to be passed, it will still be an array with the single entity.
 
 #### Configuration
 
@@ -27,9 +27,11 @@ Configuration of the Async Web API will define the relation between endpoint `ur
 The endpoint will accept messages in the format defined by following rules:
 1. take the schema of the message configured for the topic
 2. accept array of messages identified by this schema
+
 Separate configuration file `async-webapi.xml` will be used to define this mapping. 
  
-It should be possible both to put array of the messages to the queue as a single message and to have separate message per every element of the array.
+The array of the entities can be published to the meesage queue both as one message per entity and as an array of entities. 
+
 The is an example of configuration which assign a topic for every element of the input array:
 ```XML
 <route url="/async/V1/products" method="POST">
@@ -37,7 +39,7 @@ The is an example of configuration which assign a topic for every element of the
 </route>
 ```
 
-The configuration which will map one topic for the whiole array of messages defined in the following way:
+The configuration which will map one topic for the whole array of messages defined in the following way:
 ```XML
 <route url="/async/V1/products" method="POST">
     <input topic="products.created" />
@@ -45,7 +47,7 @@ The configuration which will map one topic for the whiole array of messages defi
 ```
 
 
-Endpoint will be mapped to the topic configured in configuration.xml:
+Endpoint will be mapped to the topic configured in the  `communication.xml`:
 ```
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Communication/etc/communication.xsd">
     <topic name="catalog.product.create" schema="Magento\Catalog\Api\ProductRepositoryInterface::save"></topic>
@@ -89,24 +91,13 @@ All operations are executed in the context of the particular store.
 - Should more than one entity come in the request?
 - Can we use AMQP instead?
 
-### Response
-
-```
-interface AsyncStatus {
-
-   // status of async operatiuon
-   public getStatus();
-
-   // statuses for entities: (uuid, status)
-   public getEntityStatuses();
-}
-```
-
 ### Swagger Schema
 
 Swagger schema generator should be updated in order to reflect the asynchronous response of the async endpoint
 
 ### Status of asynchronous request
+
+Should be implemented in separate epic [status reporting API](https://app.zenhub.com/workspace/o/magento-engcom/bulk-api/issues/3)
 
 Request
 ```
@@ -153,7 +144,10 @@ Interfaces should be improved if certain use cases are not possible to implement
 Same functionality should be available by writing the messages to the RabbitMQ via AMQP protocol.
 
 Multiple messages can be sent to the queue, processor can be bootstraped to process them.
-What features are missing in comparisoon to Bulk Wev API?
+
+#### Questions:
+
+- What features are missing in comparison to Bulk Wev API?
 
 
 ### References
