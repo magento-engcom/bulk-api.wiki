@@ -14,7 +14,7 @@ One option to approach bulk API with the minimal effort is to expose Catalog API
 </config>
 ```
 - queue_publisher.xml defines that the message will be published to RabbitMQ
-```
+```XML
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework-message-queue:etc/publisher.xsd">
     <publisher topic="inventory.counter.updated">
         <connection name="amqp" exchange="magento" />
