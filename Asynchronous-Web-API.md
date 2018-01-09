@@ -84,12 +84,23 @@ Location: /bulk/status/12345
 All operations are executed in the context of the particular store.
 
 #### Questions
-- Should async bulk request be POST only, or PUT and DELETE also needed?
-- Should we support different operations as a part of one API request?
-- Can we have one endpoint for all requests?
-- Should the request support Swagger schema?
-- Should more than one entity come in the request?
-- Can we use AMQP instead?
+Q: Should async bulk request be POST only, or PUT and DELETE also needed?
+A: PUT, DELETE should be supported
+
+Q: Should we support different operations as a part of one API request?
+A: one API request should be tight to one entity (i.e. Product) and one HTTP method (PUT, POST, etc). It will allow to support strict Sagger schema.
+
+Q: Can we have one endpoint for all requests?
+A: No, based on the answer above
+
+Q: Should the request support Swagger schema?
+A: yes
+
+Q: Should more than one entity come in the request?
+A: Ideally we should support multiple entities sent as a part of API request. There might be concerns that with many Product entities sent to create request the payload size would be huge. However, for the patch update requests the payload can be reasonably small, while minimize the amount of requests to the system.
+
+Q: Can we use AMQP instead?
+A: We can and it works reasonable well. However, the Async Web API will allow to support Web API Authorization, instead of custom RabbitMQ authorizer; Swagger schema; Clients would be built on the same protocol as the other REST apis.
 
 ### Swagger Schema
 
