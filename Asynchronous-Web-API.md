@@ -36,6 +36,9 @@ The is an example of configuration which assign a topic for every element of the
 ```XML
 <route url="/async/V1/products" method="POST">
     <item topic="products.created" />
+    <resources>
+        <resource ref="Magento_Catalog::products" />
+    </resources>
 </route>
 ```
 
@@ -43,6 +46,9 @@ The configuration which will map one topic for the whole array of messages defin
 ```XML
 <route url="/async/V1/products" method="POST">
     <input topic="products.created" />
+    <resources>
+        <resource ref="Magento_Catalog::products" />
+    </resources>
 </route>
 ```
 
