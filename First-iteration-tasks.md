@@ -105,6 +105,7 @@ At this state, we can hardcode topic name in implementation
 interface Magento\Catalog\Model\ProductConsumerInterface
 public function processOperations(\Magento\AsynchronousOperations\Api\Data\OperationListInterface $operationList)
 ```
+In first implemenation it coul be proxy te repository
 
 2) Cover functionality with API functional tests
 
