@@ -70,20 +70,8 @@ https://github.com/magento/bulk-api-ce/pull/1/files
 
 ### Task 3: Publish mechanism for Product
 
-1) Create WebaApi routing declaration
-```
-<route url="/async/V1/products" method="POST">
-    <service class="Magento\Catalog\Model\SaveProductPublisherInterface" method="execute"/>
-    <resources>
-        <resource ref="Magento_Catalog::products" />
-    </resources>
-</route>
-```
-
-*Know issue:*
-Now current declaration will be used
-We will have separate files for sync and async routing configuration, but generally is good to reuse current declaration (xsd scheme)
-This way reduces the complexity and threshold of occurrence
+1) Define routing between WebAPI request to the topic used by message queue publisher
+- current proposal is to automatically generate topics based on routes in webapi.xml. Consumers can use webapi.xml as the source of information on which Service Contract should be invoked.
 
 2) Describe configuration on `communication.xml`
 Generally, maybe we will expand this declaration. Know we use current declaration.
