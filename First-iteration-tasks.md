@@ -71,7 +71,7 @@ https://github.com/magento/bulk-api-ce/pull/1/files
 ### Task 3: Publish mechanism for Product
 
 1) Define routing between WebAPI request to the topic used by message queue publisher
-- current proposal is to automatically generate topics based on routes in webapi.xml. Consumers can use webapi.xml as the source of information on which Service Contract should be invoked.
+- automatically generate topics based on routes in webapi.xml as combination of route url and method. Consumers can use webapi.xml as the source of information on which Service Contract should be invoked.
 
 2) Describe configuration on `communication.xml`
 Generally, maybe we will expand this declaration. Know we use current declaration.
@@ -82,25 +82,19 @@ Generally, maybe we will expand this declaration. Know we use current declaratio
 - Schedule bulk `$result = $this->bulkManagement->scheduleBulk($bulkUID, $operations, $bulkDescription, $userId); // \Magento\Framework\Bulk\BulkManagementInterface::scheduleBulk`
 - Should return bulk  UID
 
-At this state, we can hardcode topic name in implementation
-
 4) Cover functionality with API functional tests (for checking result we can use some temporal new object in test namespace)
 
+### Task QA: Verify that Asynchronous Bulk UI works
 
 ### Task 4: Consumer for Product
-1) Consumer implementation
-```
-interface Magento\Catalog\Model\ProductConsumerInterface
-public function processOperations(\Magento\AsynchronousOperations\Api\Data\OperationListInterface $operationList)
-```
-In first implemenation it coul be proxy te repository
+1) Map default message queue consumer to the generated topic
 
 2) Cover functionality with API functional tests
 
+3) Generate the topic to service contract on the fly based on webapi.xml.
+
 ### Task 5: Introduce Web API for `\Magento\Framework\Bulk\BulkStatusInterface`
 
-
-## Other open questions:
-
-1) Why do we need external_id for products? Product has SKU (system independent identifier)
-2) Investigate possibility to remove `async` prefix in url (maybe use some custom HTTP header)
+### Task 6: Update Swagger Schema Generator
+1) support generation of the schema for the async routes
+2) response schema should always be the same
