@@ -1,12 +1,10 @@
-
-
 Asynchronous WebAPI will allow to execute WebAPI calls asynchronously. Integrations don't have to wait for requests to get processed to complete when it's not necessary. 
 
 In the product update context, this means that single or bulk product APIs can be invoked and get an immediate response that the request was accepted. Separate [status reporting API](https://github.com/magento-engcom/bulk-api/issues/3) is offered to check on the progress of requests by ID. 
 Before Message Queue interfaces are moved to CE, this functionality will only be available in Commerce and not Open Source. 
 
 
-### Asynchronous Endpoints
+## Asynchronous Endpoints
 
 The role of asynchronous endpoint is to intercept the message to the Web API and write it to the Message Queue together with identifying information, such as UUID of the operation.
 
@@ -20,6 +18,18 @@ DELETE /async/V1/products
 ```
 
 It will allow to accept an array of entities. If one entity need to be passed, it will still be an array with the single entity.
+
+### Async Single
+
+Asynchronous Web API for the single entity converts all existing routes declared to in the `webapi.xml` to the asynchronous endpoints by adding the `async` suffix to them. They should still support route parameters and the rest of the properties and features of the Web API framework.
+
+Persisting of multiple entities through the `async single` endpoints would require performing of multiple requests. Each request will be written to the message queue as a separate message.
+
+Asynchronous Web API for the single entity is intended to simplify the configuration and usage of the async framework by the extension developers. 
+
+### Async Bulk
+
+Async Bulk API allows to accept multiple entities as a part of one request. While processing of the entities, they will be separated into multiple messages stored in the message queue. We cannot re-use routes declared in `webapi.xml` for such messages, because some request parameters such as entity id is not available while storing multiple entities at once. New configuration file will be introduced as a part of this module.
 
 #### Configuration
 
@@ -60,36 +70,18 @@ Endpoint will be mapped to the topic configured in the  `communication.xml`:
 </config>
 ```
 
-
-#### Response
+### Response
 
 The response of the service is constructed in the following way:
 ```
 HTTP/1.1 202 Accepted
 Location: /bulk/status/12345
-
-"operation": "PUT /async/V1/products"
-"id": "12314",
-"entities": [
-   {
-      "id": "12134",
-      "status": "accepted"
-   },
-   {
-     "id": "12135",
-     "status": "in_progress"
-  },
-  {
-    "id": "12136",
-    "status": "processed"
-  }    
-]
 ```
 
 
 All operations are executed in the context of the particular store.
 
-#### Questions
+### Questions
 Q: Should async bulk request be POST only, or PUT and DELETE also needed?
 A: PUT, DELETE should be supported
 
