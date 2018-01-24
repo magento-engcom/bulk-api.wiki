@@ -115,4 +115,4 @@ In first implemenation it coul be proxy te repository
 ## Other open questions:
 
 1) Why do we need external_id for products? Product has SKU (system independent identifier)
-2) Investigate possibility to remove `async` prefix in url (maybe use some HTTP header)
+2) Investigate possibility to remove `async` prefix in url (maybe use some custom HTTP header)
