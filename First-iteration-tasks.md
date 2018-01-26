@@ -16,7 +16,8 @@ It helps us to:
 ### Task 1: Introduce extension point in REST request processing
 
 **Status** In Progress
-**PR** [PR](https://github.com/magento/bulk-api-ce/pull/1/files)
+
+**PR** [magento/bulk-api-ce#1](https://github.com/magento/bulk-api-ce/pull/1)
 
 1) Introduce new interface `RequestProcessorInterface`
 ```
@@ -62,7 +63,8 @@ https://github.com/magento/bulk-api-ce/pull/1/files
 ### Task 2: Introduce Async request processors
 
 **Status** In Progress
-**PR** [PR](https://github.com/magento/bulk-api-ee/pull/1/files)
+
+**PR** [[magento/bulk-api-ee#1]](https://github.com/magento/bulk-api-ee/pull/1/files)
 
 1) Request processor should set proper Status Code
 > 202 ACCEPTED
@@ -78,7 +80,10 @@ https://github.com/magento/bulk-api-ce/pull/1/files
 ### Task 3: Publish mechanism for Product
 
 **Status** Open
-**Tasks** #13, #14, #15
+
+**Tasks** [#13](https://app.zenhub.com/workspace/o/magento-engcom/bulk-api/issues/13), 
+[#14](https://app.zenhub.com/workspace/o/magento-engcom/bulk-api/issues/14), 
+[#15](https://app.zenhub.com/workspace/o/magento-engcom/bulk-api/issues/15)
 
 1) Define routing between WebAPI request to the topic used by message queue publisher
 - automatically generate topics based on routes in webapi.xml as combination of route url and method. Consumers can use webapi.xml as the source of information on which Service Contract should be invoked.
@@ -96,7 +101,8 @@ Generally, maybe we will expand this declaration. Know we use current declaratio
 
 ### Task 4: Update Swagger Schema Generator
 **Status** Open
-**Tasks** #11
+
+**Tasks** [#11](https://app.zenhub.com/workspace/o/magento-engcom/bulk-api/issues/11)
 1) support generation of the schema for the async routes
 2) response schema should always be the same
 
