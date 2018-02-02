@@ -1,3 +1,6 @@
+### Fixed in latest 2.2-develop!
+
+
 Multiple saves of the products invoked in parallel causes database deadlocks. First place which constantly generates deadlocks is url rewrite update. Removing unique index on `url_rewrite` table allows to extremely reduce the number of deadlocks.
 
 ```SQL
