@@ -36,7 +36,7 @@ Additionally, instead of sending the whole entity if only one field changed, Bul
 
 ## 4. Bulk API Queue
 
-Will be built on top of Bulk API and will map bulk api messages to the queues and consumers. Optionally can introduce interfaces to track butches of entities and data synchronization process
+Will be built on top of Bulk API and will map bulk api messages to the queues and consumers. Optionally can introduce interfaces to track batches of entities and data synchronization process
 
 ## 5. Import/Export on Top of Bulk API
 
