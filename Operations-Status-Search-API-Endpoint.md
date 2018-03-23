@@ -22,7 +22,8 @@ This GET Request have to make a search though Bulk Operations in Magento and del
 
 Result example:
 
-`{
+```JSON
+{
   "operations_list": [
     {
       "id": 0,
@@ -41,7 +42,8 @@ Result example:
       "error_code": 0
     }
   ]
-}`
+}
+```
 
 
 
