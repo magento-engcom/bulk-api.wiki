@@ -1,14 +1,14 @@
-Asynchronous WebAPI will allow to execute WebAPI calls asynchronously. Integrations don't have to wait for requests to get processed to complete when it's not necessary. 
+Asynchronous WebAPI will allow to execute WebAPI calls asynchronously. Integrations don't have to wait for requests to get fully processed by Magento when making asynchronous calls.
 
-In the product update context, this means that single or bulk product APIs can be invoked and get an immediate response that the request was accepted. Separate [status reporting API](https://github.com/magento-engcom/bulk-api/issues/3) is offered to check on the progress of requests by ID. 
-Before Message Queue interfaces are moved to CE, this functionality will only be available in Commerce and not Open Source. 
+In the product update context, this means that product APIs can be invoked and get an immediate response that the request was accepted. Separate [status reporting API](https://github.com/magento-engcom/bulk-api/issues/3) is offered to check on the progress of requests by ID. 
+This functionality will be available in both Magento Commerce and Magento Open Source. 
 
 
 ## Asynchronous Endpoints
 
 The role of asynchronous endpoint is to intercept the message to the Web API and write it to the Message Queue together with identifying information, such as UUID of the operation.
 
-Asynchronous endpoints will be one per operation. Prefix `async` indicate that the endpoint is related to Async Web API.
+Asynchronous endpoints will be one per operation. Prefix `async` indicates that the endpoint is called in an asynchronous manner.
 
 #### Example:
 ```
@@ -17,7 +17,7 @@ PUT /async/V1/poducts
 DELETE /async/V1/products
 ```
 
-It will allow to accept an array of entities. If one entity need to be passed, it will still be an array with the single entity.
+The endpoint will allow to accept an array of entities. If one entity need to be passed, it will still be an array with the single entity.
 
 ### Async Single
 
